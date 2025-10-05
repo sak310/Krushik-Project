@@ -1,0 +1,283 @@
+<!-- crops.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Crop Details - KRUSHIK</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    .card-img-top {
+      height: 180px;
+      object-fit: cover;
+    }
+    .nav-item a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body style="background: linear-gradient(to bottom right, #eaf9e5, #f6fff9);">
+      <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-success fs-2" href="#">🌾 KRUSHIK</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-4">
+    <h2 class="text-success mb-3">Crops for <span id="placeText"></span> - <span id="seasonText"></span></h2>
+    <div class="row g-4" id="cropList">
+      <!-- Cards will be added here -->
+    </div>
+  </div>
+    <!-- Footer -->
+    <footer class="bg-light py-3 mt-5 text-center text-muted">
+        <div>© 2025 KRUSHIK | Empowering Farmers with Knowledge</div>
+      </footer>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const place = params.get('place');
+    const season = params.get('season');
+    document.getElementById("placeText").textContent = place;
+    document.getElementById("seasonText").textContent = season.charAt(0).toUpperCase() + season.slice(1);
+
+    // Sample data
+    const cropsData = {
+      Kharif: [
+        {
+          name: "Maize (मका)",
+          image: "https://agritech.tnau.ac.in/agriculture/maize-272894_1280.jpg",
+          pesticides: "Use Atrazine or Simazine",
+          water: "Every 5-7 days",
+          duration: "90-120 days",
+          wikilink:"https://en.wikipedia.org/wiki/Maize"
+
+          
+        },
+        {
+          name: "Soyabean (सोयाबीन) ",
+          image: "https://images.meesho.com/images/products/372855811/yjwxm_512.webp",
+          pesticides: ["Dimethoate", "Lambda-cyhalothrin", "Chlorpyrifos"],
+          water: "Once a week during dry spells; avoid waterlogging",
+          duration: "95 days"
+        },
+        {
+          name: "Cotton (कापूस)",
+          image: "https://t4.ftcdn.net/jpg/06/84/31/79/240_F_684317966_Pn9qU1DEfW5zpwoj25znJ1i0VdaOM2Px.jpg",
+          pesticides:  ["Endosulfan", "Quinalphos", "Spinosad"],
+          water: "Every 10-12 days",
+          duration: "160 days"
+        },
+        {
+          name: "Sugarcane (ऊस)",
+          image: "https://static.wixstatic.com/media/6e2303_4f8371354e4841ea9b2e392c0ff76c4e~mv2.webp/v1/fill/w_568,h_366,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/6e2303_4f8371354e4841ea9b2e392c0ff76c4e~mv2.webp",
+          pesticides:   ["Chlorpyrifos", "Imidacloprid", "Mancozeb"],
+          water: "Every 10-12 days depending on climate and soil",
+          duration: "365 days"
+        },
+        {
+          name: "Jowar (ज्वारी)",
+          image: "https://vibrantliving.in/cdn/shop/files/JowarMillet.png?v=1731059461&width=600",
+          pesticides:  ["Malathion", "Chlorpyrifos", "Monocrotophos"],
+          water: "Every 10-12 days early during the growth",
+          duration: "100 days"
+        },
+        {
+          name: "Chilly (मिरची)",
+          image: "https://nurserylive.com/cdn/shop/products/nurserylive-seeds-chilly-red-organic-vegetable-seeds-16968780972172.jpg?v=1634203603",
+          pesticides:  ["Dimethoate", "Imidacloprid", "Chlorpyrifos"],
+          water: "Every 5–7 days during early growth, then every 7–10 days",
+          duration: "100 days"
+        },
+        {
+          name: "Brinjal ('वांग)",
+          image: "https://rukminim2.flixcart.com/image/850/1000/j70sccw0/plant-seed/y/r/7/50-hybrid-brijal-navneet-bio-kisan-original-imaexbksp7shys9u.jpeg?q=20&crop=false",
+          pesticides:  ["Imidacloprid", "Spinosad", "Carbaryl"],
+          water: "Every 5–7 days during early growth, then every 7–10 days",
+          duration: "100 days"
+        },
+        {
+          name: "Turmeric (हळद)",
+          image: "https://rukminim2.flixcart.com/image/850/1000/xif0q/plant-sapling/s/d/r/perennial-yes-yes-haldi-plant-turmeric-plant-1-plastic-bag-the-original-imaggsygevt7yszy.jpeg?q=20&crop=false",
+          pesticides:  ["Carbendazim", "Chlorpyrifos", "Fipronil"],
+          water: "Every 7–10 days, more frequently during dry periods",
+          duration: "210 days"
+        },
+       
+        {
+  name: "Bajra (बाजरी)",
+  image:"https://i.mscwlns.co/media/misc/others/download_1737700704123_Untitled-design--80--min_2zt1v1.jpg",
+  regions: ["Marathwada", "Vidarbha", "Western Maharashtra"],
+  seasons: ["Kharif"],
+  pesticides: ["Malathion", "Carbaryl", "Dimethoate"],
+  water: "Every 12–15 days (less water needed, drought-tolerant)",
+  duration: "85 days",
+  description: "Bajra is a drought-resistant crop ideal for dry regions like Marathwada and Vidarbha. It grows well in sandy loam soils during the Kharif season and is widely used as a staple food grain and fodder."
+}
+
+      ],
+      Rabi: [
+        {
+          name: "Rice (तांदूळ)",
+          image: "https://static.toiimg.com/thumb/msid-106867601,width-400,resizemode-4/106867601.jpg",
+          pesticides:  ["Benzene hexachloride", "Malathion", "Chlorpyrifos"],
+          water: "Every 5–7 days during the growing season",
+          duration: "90-150 days"
+        },
+        {
+          name: "Wheat (गहू)",
+          image: "https://www.farmatma.in/wp-content/uploads/2019/05/wheat-cultivation-india.jpg",
+          pesticides: ["Carbofuran", "Chlorpyrifos", "Fipronil"],
+          water: "Every 10–15 days, depending on rainfall",
+          duration: "90-150 days"
+        },
+        {
+          name: "Potato (बटाटा)",
+          image: "https://eu-images.contentstack.com/v3/assets/bltdd43779342bd9107/blte48bb26b80f309b4/638f362b9ea6467f477363cf/0307F1-1440-1540x800.jpg?width=1280&auto=webp&quality=95&format=jpg&disable=upscale",
+          pesticides: ["Imidacloprid", "Thiamethoxam", "Carbaryl"],
+          water: "Every 5–7 days during the soil moisturing",
+          duration: "80-90 days"
+        },
+        {
+          name: "Tomato (टोमॅटो)",
+          image: "https://cdn.britannica.com/16/187216-131-FB186228/tomatoes-tomato-plant-Fruit-vegetable.jpg",
+          pesticides: ["Endosulfan", "Carbendazim", "Acetamiprid"],
+          water: "Every 3–5 days during the growing season",
+          duration: "80-90 days"
+        },
+        {
+          name: "Fenugreek (मेथी)",
+          image: "https://media.istockphoto.com/id/1372304685/photo/bunch-of-fresh-green-fenugreek-vegetable-healthy-and-nutritious-for-sale-at-a-market-in-india.jpg?s=612x612&w=0&k=20&c=XFR7HjeJESwu4Oi9Ty_ORwlhKkb5a2VE5NE1Gzx-f30=",
+          pesticides:   ["Malathion", "Carbendazim", "Neem-based biopesticides"],
+          water: "Every 6–8 days; maintain moisture especially during early grow",
+          duration: "30-40 days"
+        },
+        {
+          name: "Beet (बीट)",
+          image: "https://images.news18.com/ibnlokmat/uploads/2022/11/1668576383_WhatsApp-Image-2022-11-15-at-4.37.21-AM-16685763833x2.jpeg?im=FitAndFill=(540,360)",
+          pesticides: ["Imidacloprid", "Carbendazim", "Mancozeb"],
+          water: "Every 6–8 days, depending on soil moisture",
+          duration: "55-60 days"
+        },
+        {
+          name: "Cabbage (कोबी)",
+          image: "https://images.hindustantimes.com/marathi/img/2024/07/17/1600x900/pexels-photo-2518893_1720366374877_1721241284056.jpeg",
+          pesticides:  ["Imidacloprid", "Spinosad", "Mancozeb"],
+          water: "Every 5–7 days; maintain consistent moisture",
+          duration: "80-90 days"
+        },
+        {
+          name: "Onion (कांदा)",
+          image: "https://5.imimg.com/data5/GG/KE/GLADMIN-2392347/organic-onion-farming.jpg",
+          pesticides: ["Chlorpyrifos", "Fipronil", "Imidacloprid"],
+          water: "Every 7–10 days, depending on the weather and growth stage",
+          duration: "90-150 days"
+        },
+        {
+          name: "Garlic (लसूण)",
+          image: "https://www.india.com/wp-content/uploads/2022/12/Green-garlic-benefit.jpg",
+          pesticides:  ["Chlorpyrifos", "Carbendazim", "Mancozeb"],
+          water: "Every 7–10 days; avoid waterlogging",
+          duration: "130-150 days"
+        }
+      ],
+      Zaid: [
+        {
+          name: "Moong (मूग)",
+          image: "https://media.assettype.com/agrowon%2F2024-01%2Ff40c1b08-51c0-40e2-981b-ce9626ee4c89%2FUntitled_design___2024_01_25T141805_922.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+          pesticides: ["Imidacloprid", "Dimethoate", "Chlorpyrifos"],
+          water: "Every 7–10 days; avoid waterlogging",
+          duration: "60 days"
+        },
+        {
+          name: "Green Beans (हिरवे बीन)",
+          image: "https://im.idiva.com/content/2021/Mar/BeFunky-collage_605da51747e9f.jpg?w=900&h=675&cc=1",
+          pesticides: ["Spinosad", "Imidacloprid", "Carbendazim"],
+          water: "Every 4–6 days during early growth, then every 7–10 days",
+          duration: "50-60 days"
+        },
+        {
+          name: "Watermelon (कलिंगड)",
+          image: "https://agrobusinessmagazine.info/wp-content/uploads/2018/10/watermelon.jpg",
+          pesticides:  ["Imidacloprid", "Carbendazim", "Chlorpyrifos"],
+          water: "Every 5–7 days, more frequently during flowering and fruit set",
+          duration: "85 days"
+        },
+        {
+          name: "Cucumber (काकडी)",
+          image: "https://blog.sbenny.com/wp-content/uploads/2022/04/Cucumis-sativus-e1649943979795.jpg",
+          pesticides:  ["Imidacloprid", "Carbendazim", "Chlorpyrifos"],
+          water:  "Every 4–6 days, maintain consistent moisture especially during fruit development",
+          duration: "40-50 days"
+        },
+        { 
+          name: "Pumpkin (भोपळा)",
+          image: "https://rukminim2.flixcart.com/image/300/400/kydb3ww0/plant-seed/0/2/s/25-pumpkin-seed-greerworld-original-imagahzgyggmyzyr.jpeg?q=90&crop=false",
+          pesticides: ["Imidacloprid", "Carbendazim", "Chlorpyrifos"],
+          water:  "Every 5–7 days, more frequently during fruit development",
+          duration: "80-90 days"
+        },
+        {
+          name: "Ladyfinger (भेंडी)",
+          image: "https://d3pc1xvrcw35tl.cloudfront.net/images/1200x900/bhendi2_201903206550.jpg",
+          pesticides: ["Imidacloprid", "Carbendazim", "Spinosad"] ,
+          water: "Every 4–6 days, avoid waterlogging; increase watering during dry spells",
+          duration: "40-50 days"
+        },
+        {
+          name: "Bottle Gourd (लौकी)",
+          image: "https://images.tv9telugu.com/wp-content/uploads/2023/04/bottle-gourd-9.jpg",
+          pesticides: ["Imidacloprid", "Carbendazim", "Chlorpyrifos"],
+          water: "Every 5–7 days, keep soil moist, especially during fruiting",
+          duration: "40-50 days"
+        },
+        {
+          name: "Bitter Gourd (कारले)",
+          image: "https://m.media-amazon.com/images/I/51necgplvWL._AC_SY350_QL15_.jpg",
+          pesticides:  ["Imidacloprid", "Carbendazim", "Chlorpyrifos"],
+          water: " Every 5–7 days, ensure consistent moisture, especially during fruiting",
+          duration: "50-60 days"
+        },
+        {
+          name: "Coriander (कोथिंबीर)",
+          image: "https://www.foodandwine.com/thmb/kjn7ULvJuySVzZTsLFToPEe-KHM=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/Coriander-vs-cilantro-FT-BLOG0624-cc8f8172b07b49e7ad435157a846dc16.jpg",
+          pesticides:  ["Imidacloprid", "Chlorpyrifos", "Carbaryl"],
+          water: "Every 4-5 days depending on weather",
+          duration: "45-50 days"
+          
+        },
+        
+      ]
+    };
+
+    const crops = cropsData[season] || [];
+    const cropList = document.getElementById("cropList");
+
+    crops.forEach(crop => {
+      cropList.innerHTML += `
+        <div class="col-md-4">
+          <div class="card shadow-sm">
+            <img src="${crop.image}" class="card-img-top" alt="${crop.name}">
+            <div class="card-body">
+              <h5 class="card-title">${crop.name}</h5>
+              <p><strong>Pesticides:</strong> ${crop.pesticides}</p>
+              <p><strong>Watering:</strong> ${crop.water}</p>
+              <p><strong>Growth Duration:</strong> ${crop.duration}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>

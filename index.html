@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KRUSHIK - Smart Crop Suggestion</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    body {
+      background: #f6fff4;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .hero {
+      padding: 60px 20px;
+      text-align: center;
+      background: linear-gradient(to right, #a8e063, #56ab2f);
+      color: white;
+    }
+    .sidebar {
+      width: 250px;
+      background-color: #ffffff;
+      position: fixed;
+      top: 0;
+      left: -250px;
+      height: 100%;
+      z-index: 1050;
+      transition: left 0.3s ease;
+      box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+    }
+    .sidebar.active {
+      left: 0;
+    }
+    .sidebar a {
+      display: block;
+      padding: 15px 20px;
+      text-decoration: none;
+      color: #333;
+      border-bottom: 1px solid #eee;
+    }
+    .sidebar a:hover {
+      background-color: #f0f0f0;
+    }
+    .card img {
+      object-fit: cover;
+      height: 200px;
+    }
+    .nav-item a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body style="background: linear-gradient(to bottom right, #eaf9e5, #f6fff9);">
+
+  <!-- Sidebar -->
+  <!-- <div id="sidebar" class="sidebar">
+    <a href="#">Login</a>
+    <a href="#">Sign Up</a>
+    <a href="#">Logout</a>
+  </div> -->
+  <!-- Sidebar (now from the right) -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="sidebarMenu">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Account</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="list-unstyled">
+      <li><a href="login.html" class="btn btn-outline-success w-100 mb-2">Login</a></li>
+      <li><a href="signup.html"signup.html class="btn btn-outline-primary w-100 mb-2">Sign Up</a></li>
+      <li><a href="logout.html" class="btn btn-outline-danger w-100">Logout</a></li>
+    </ul>
+  </div>
+</div>
+
+ <!-- Navbar -->
+ <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+   <div class="container d-flex justify-content-between align-items-center">
+    <a class="navbar-brand fw-bold text-success fs-2" href="#">🌾 KRUSHIK</a>
+
+    <div class="d-none d-lg-flex align-items-center">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item"><a class="nav-link btn active" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link btn" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link btn" href="contact.html">Contact</a></li>
+      </ul>
+      <!-- <form class="d-flex">
+        <input class="form-control me-2" type="search" placeholder="Search Place" />
+        <button class="btn btn-outline-success" type="submit">Get Suggestions</button>
+      </form> -->
+    </div>
+
+     <!-- Sidebar Toggle Button -->
+     <!-- <button class="btn d-lg" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button> -->
+     <button class="btn btn-outline-success me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    </div>
+ </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1 class="display-6 fw-bold">Welcome to KRUSHIK</h1>
+      <p class="lead">Smart crop suggestions for better farming decisions</p>
+      <button class="btn btn-success" onclick="window.location.href='place.html'" style="padding: 10px 20px 10px 20px;">Start Now</button>
+
+    </div>
+  </section>
+
+  <!-- Cards Section -->
+  <section class="container py-5">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card shadow">
+          <img src="https://www.shutterstock.com/image-photo/farmer-watering-her-onion-field-260nw-1846252237.jpg" class="card-img-top" alt="Farmer 1" />
+          <div class="card-body">
+            <h5 class="card-title">Experienced Farmers</h5>
+            <p class="card-text">Get personalized advice based on your region’s agricultural trends.</p>
+            <a href="https://en.wikipedia.org/wiki/Farmer">Know More</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow">
+          <img src="https://ik.imagekit.io/tractorkarvan/tr:f-webp/images/Blogs/crop-seasons-in-india/Crop-Seasons-Blog-Banner.jpg" class="card-img-top" alt="Farmer 2" />
+          <div class="card-body">
+            <h5 class="card-title">Right Crop, Right Time</h5>
+            <p class="card-text">Our tool suggests the best crop depending on season and location.</p>
+            <a href="https://en.wikipedia.org/wiki/Crop">Know More</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow">
+          <img src="https://res.cloudinary.com/highereducation/image/upload/f_auto,fl_lossy,q_auto/c_fill,h_433,w_835/v1591643179/BestColleges.com/Blog/BC-Blog_OrganicFarmingCareers_6.8.20_1.jpg" class="card-img-top" alt="Farmer 3" />
+          <div class="card-body">
+            <h5 class="card-title">Grow More, Waste Less</h5>
+            <p class="card-text">Save water, use fewer pesticides, and maximize your crop yield.</p>
+            <a href="https://en.wikipedia.org/wiki/Agriculture">Know More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-light text-center p-3 mt-5">
+    <p class="mb-0">© 2025 KRUSHIK. Made with 🌱 for farmers.</p>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("active");
+    }
+    function goToPlacePage() {
+    const place = document.getElementById("placeSearch").value.trim();
+    if (place) {
+      window.location.href = `season.html?place=${encodeURIComponent(place)}`;
+    } else {
+      alert("Please enter a place name.");
+    }
+  }
+
+  const express = require('express');
+  const cors = require('cors');
+  const cropRoutes = require('./routes/cropRoutes');
+
+  const app = express();
+  const PORT = 5000;
+
+  app.use(cors());
+  app.use(express.json());
+
+  app.use('579b464db66ec23bdd000001cdd3946e44ce4aad7209ff7b23ac571b', cropRoutes);
+
+  app.listen(PORT, () => {
+  console.log(`KRUSHIK backend running on http://localhost:${PORT}`);
+});
+
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
